@@ -1,4 +1,4 @@
-# annapettersson.com
+# annaspettersson.com
 
 Anna Pettersson's portfolio of AI tools.
 

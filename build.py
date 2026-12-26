@@ -8,8 +8,8 @@ Run it after changing anything:  python3 build.py
 import re, shutil
 from pathlib import Path
 here = Path(__file__).parent; out = here / 'docs'
-# The address people visit. To move to your own domain, put it here, e.g. DOMAIN = 'annapettersson.com'
-DOMAIN = ''
+# The address people visit
+DOMAIN = 'annaspettersson.com'
 URL = f'https://{DOMAIN}/' if DOMAIN else 'https://aspettersson613-hub.github.io/annapettersson.com/'
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree(here / 'portfolio', out)
