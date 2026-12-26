@@ -38,7 +38,7 @@ def head(page, title, desc, img, icon):
 <meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{URL}{img}"><meta name="twitter:card" content="summary_large_image">''', 1)
     p.write_text(s, 'utf8')
-head('index.html', 'Anna Pettersson', 'Strategy Consultant who builds AI tools that keep your life on track.', 'img/share.png', 'img/icon.svg')
+head('index.html', 'Anna Pettersson', 'Strategy consultant building AI tools to keep your life on track.', 'img/share.png', 'img/icon.svg')
 for n, t, d, i in (('dashboard', 'Productivity Dashboard (sample)', 'A sample dashboard with a made-up calendar and inbox. Try it, then copy the prompt to make your own.', 'dash'), ('vanity', 'My Vanity (sample)', 'A sample makeup and skincare organizer. Try it, then copy the prompt to make your own.', 'vanity')):
     edit(out / n / 'make.js', [(HOME, '../'), (' target="_blank" rel="noopener">Read the story', '>Read the story')])
     head(f'{n}/index.html', t, d, f'img/share-{i}.png', f'../img/{i}-icon.svg')

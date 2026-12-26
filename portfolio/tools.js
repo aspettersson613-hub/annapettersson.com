@@ -1,6 +1,8 @@
 /* Every tool on the site lives in this list. To add one, copy a block, change the words, and add its pictures to img/.
    id       the end of its link, such as #reset-journal
    ask      the one question it answers
+   gain     the short description on the Tools page
+   value    the longer description on the Prompts page, with three ways it helps in helps
    icon     a square picture, or an <svg> drawn on a 200 by 200 grid
    shots    [picture, tab name, description]; phone is the tall picture on small screens
    prompt   only for artifacts; leave it out and the "Build your own" part disappears */
@@ -10,9 +12,11 @@ const TOOLS = [
   name: 'Reset Journal',
   kind: 'Web app',
   photo: 'img/photo-range.webp',
-  why: ['Why a journal?', 'I kept coming back to the same journaling framework to get my life back on track.'],
   line: 'One journal to reset your life and get back on track.',
   ask: 'How do I get my life back on track?',
+  gain: 'Clear your head and plan tomorrow in three minutes. Guided questions replace the blank page, so your time goes to your goals.',
+  value: 'Feeling scattered costs you time and energy. Reset Journal turns the thoughts in your head into a clear plan, so you know what to work on next.',
+  helps: ['Plan tomorrow in a three-minute night check-in', 'Skip the blank page with questions that guide you', 'Say it once and get your to-dos and top three'],
   icon: `<img src="img/journal-icon.svg" alt="">`,
   shots: [['img/journal-d.webp', 'Computer', 'The Today page on a computer, with a word of the year, goals, a vision board and check-ins'], ['img/journal-m.webp', 'Phone', 'The Today page on a phone']],
   sample: 'Shown with example entries.',
@@ -46,9 +50,11 @@ const TOOLS = [
   name: 'Productivity Dashboard',
   kind: 'Claude artifact',
   photo: 'img/photo-cabin.webp',
-  why: ['Why a dashboard?', 'I wanted to open one page in the morning and know what the day needs from me.'],
   line: 'My tasks, calendar, email and content plan on one page.',
   ask: 'What does today need from me?',
+  gain: 'Stop jumping between apps to plan one day. Your tasks, calendar, email and content sit on one page, sorted and ready to go.',
+  value: 'Planning your day shouldn’t take up your morning. This brings everything into one page and does the sorting, so you can start on the work that matters.',
+  helps: ['See your whole day without switching between apps', 'Find the emails that need you, with replies drafted', 'Fit your tasks into the free time you really have'],
   icon: '<img src="img/dash-icon.svg" alt="">',
   shots: [['img/dash-d.webp', 'Today', 'Today’s tasks beside the day’s calendar'], ['img/dash-d-calendar.webp', 'Calendar', 'The week view of the calendar'], ['img/dash-d-life.webp', 'Life', 'Promises, bills and trips found in email'], ['img/dash-d-content.webp', 'Content', 'Planned posts beside what did well']],
   sample: 'Shown with example entries.',
@@ -144,9 +150,11 @@ THE LOOK
   name: 'My Vanity',
   kind: 'Claude artifact',
   photo: 'img/photo-lake.webp',
-  why: ['Why a vanity?', 'Most looks start with a shopping list. I wanted to start with what’s already on my shelf.'],
   line: 'A digital closet, but for makeup and skincare.',
   ask: 'What can I create with what I own?',
+  gain: 'Take the guesswork out of getting ready. Photograph what you own, then follow a look step by step, with every product in order.',
+  value: 'Less time deciding, less money on things you don’t need. My Vanity organizes what you own and tells you what to use, in what order.',
+  helps: ['Add up to 15 products from a single photo', 'Follow each routine and look one step at a time', 'Check if a new product is worth it before you buy'],
   icon: '<img src="img/vanity-icon.svg" alt="">',
   shots: [['img/vanity-d.webp', 'Looks', 'A smoky eye on a drawn face, with other looks below'], ['img/vanity-routine.webp', 'Routine', 'A morning skincare routine in order'], ['img/vanity-shelf.webp', 'Shelf', 'Every product on the shelf'], ['img/vanity-face.webp', 'My face', 'A map of where makeup goes']],
   sample: 'Shown with example entries.',
