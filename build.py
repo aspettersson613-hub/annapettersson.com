@@ -1,7 +1,7 @@
 """Puts the website together in docs/, which is the folder GitHub Pages serves.
 
   portfolio/  the main page, its text (tools.js) and pictures
-  samples/    the two sample apps
+  samples/    the sample dashboard
 
 Run it after changing anything:  python3 build.py
 """
@@ -13,7 +13,7 @@ DOMAIN = 'annaspettersson.com'
 URL = f'https://{DOMAIN}/' if DOMAIN else 'https://aspettersson613-hub.github.io/annapettersson.com/'
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree(here / 'portfolio', out)
-for n in ('dashboard', 'vanity'): shutil.copytree(here / 'samples' / n, out / n)
+for n in ('dashboard',): shutil.copytree(here / 'samples' / n, out / n)
 
 def edit(path, pairs):
     s = path.read_text('utf8')
@@ -23,8 +23,8 @@ def edit(path, pairs):
     path.write_text(s, 'utf8')
 
 # On claude.ai the pages link to each other as artifacts. On the website they are folders.
-DASH, VAN, HOME = ('https://claude.ai/artifact/' + i for i in ('JQZQiXShR1qVcJmfv7R3c8', 'AHcVscv95eNB7aEjbyV4QM', '8SGid7Re95GLyRaws685gr'))
-edit(out / 'tools.js', [(DASH, 'dashboard/'), (VAN, 'vanity/')])
+DASH, HOME = ('https://claude.ai/artifact/' + i for i in ('JQZQiXShR1qVcJmfv7R3c8', '8SGid7Re95GLyRaws685gr'))
+edit(out / 'tools.js', [(DASH, 'dashboard/')])
 
 def head(page, title, desc, img, icon):
     p = out / page; s = p.read_text('utf8')
@@ -39,7 +39,7 @@ def head(page, title, desc, img, icon):
 <meta property="og:image" content="{URL}{img}"><meta name="twitter:card" content="summary_large_image">''', 1)
     p.write_text(s, 'utf8')
 head('index.html', 'Anna Pettersson', 'Strategy consultant building AI tools to keep your life on track.', 'img/share.png', 'img/icon.svg')
-for n, t, d, i in (('dashboard', 'Productivity Dashboard (sample)', 'A sample dashboard with a made-up calendar and inbox. Try it, then copy the prompt to make your own.', 'dash'), ('vanity', 'My Vanity (sample)', 'A sample makeup and skincare organizer. Try it, then copy the prompt to make your own.', 'vanity')):
+for n, t, d, i in (('dashboard', 'Productivity Dashboard (sample)', 'A sample dashboard with a made-up calendar and inbox. Try it, then copy the prompt to make your own.', 'dash'),):
     edit(out / n / 'make.js', [(HOME, '../'), (' target="_blank" rel="noopener">Read the story', '>Read the story')])
     head(f'{n}/index.html', t, d, f'img/share-{i}.png', f'../img/{i}-icon.svg')
 shutil.copytree(here / 'extra', out, dirs_exist_ok=True)
