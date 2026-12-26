@@ -21,7 +21,7 @@ p{text-wrap:pretty;max-width:62ch}img,svg{display:block;width:100%;height:auto}a
 #sky[style],#contact{background:linear-gradient(var(--top,#1d151080),var(--low,#1d151099)),var(--pic) var(--at,center)/cover #1d1510}
 #contact{--pic:url(img/photo-lake.webp);--at:50% 100%;--top:#10181880;--low:#10181873}
 .home #sky{--top:#1d151073;--low:#1d15109e}#sky{text-shadow:0 0 16px #1d1510b3,0 1px 3px #1d151080}.btn{text-shadow:none}
-main{width:100%;flex:1;display:flex;flex-direction:column}#page>section{flex:1}#contact{align-content:center}.home #sky{flex:1;display:flex;flex-direction:column}.home #open{flex:1;align-content:center}.home main{display:none}#about{display:flex;flex-direction:column}.tale{flex:1}
+main{width:100%;flex:1;display:flex;flex-direction:column}#page>section{flex:1}#contact{align-content:center}.home #sky{flex:1;display:flex;flex-direction:column}.home #open{flex:1}.home main{display:none}#about{display:flex;flex-direction:column}.tale{flex:1}
 /* small capital labels, as in menus and links */
 nav a,.go,.btn{text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:500}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;padding:12px var(--edge)}
@@ -32,13 +32,17 @@ nav{display:flex;flex-wrap:wrap;gap:0 30px}nav a{min-height:44px;display:flex;al
 .night .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}.night .btn:hover,.night .btn.line{background:none;color:var(--cream)}.night .btn.line:hover{background:var(--cream);color:var(--ink)}
 /* opening: the headline side to side, then the tools in the center */
 .home #sky{--at:50% 40%;background:linear-gradient(#1d151073,#1d151059 45%,#1d151099),var(--pic) var(--at)/cover #1d1510}
-.open{text-align:center;padding:8px var(--edge) 48px}.open .hand{font-size:52px;max-width:none}.open h1{font-size:min(3.55vw,66px);white-space:nowrap;margin-top:8px}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px;margin:32px auto 0;text-align:start}
-.card{display:flex;flex-direction:column;background:#1d1510b3;border:1px solid #f0eadc66;padding:14px 14px 18px;backdrop-filter:blur(3px)}
-.card>a img{aspect-ratio:16/9;object-fit:cover;object-position:top}.card h2{font-size:23px;margin-top:16px}.card h2 a{display:flex;align-items:center;gap:12px;text-decoration:none}.card h2 a:hover{text-decoration:underline}.card .icon{width:34px;flex:none}.card p{font-size:15px;line-height:1.55;margin:10px 0 18px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.open{text-align:center;padding:clamp(8px,7vh,72px) var(--edge) 64px}.open .hand{font-size:52px;max-width:none}.open h1{font-size:min(3.55vw,66px);white-space:nowrap;margin-top:8px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:24px;max-width:1080px;margin:clamp(28px,5vh,52px) auto 0}
+/* a small card with the icon and name; clicking it opens the picture, description and buttons */
+details.card,.card.soon{background:#1d1510b3;border:1px solid #f0eadc66;backdrop-filter:blur(3px);transition:background .2s,border-color .2s}details.card:hover,details.card[open]{background:#1d1510d9;border-color:#f0eadc}
+.card summary,.soon{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;padding:26px 16px 18px;text-align:center}.card summary::after{content:none}.card .icon{width:64px;color:inherit}.card h2{font-size:23px}
+.card .state{display:flex;align-items:center;gap:12px;min-height:28px;grid-column:auto;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:inherit}details.card .state::after{content:"";width:8px;height:8px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}details.card[open] .state::after{transform:translateY(2px) rotate(225deg)}.card summary:hover .state{text-decoration:underline;text-underline-offset:6px}
+.card .state span{color:inherit;font-size:inherit}.card .less,.card[open] .moretext{display:none}.card[open] .less{display:inline}
+.pull{padding:0 16px 18px;text-align:start}.pull img{aspect-ratio:16/9;object-fit:cover;object-position:top}.pull p{font-size:15px;line-height:1.55;margin:14px 0 18px}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@supports selector(::details-content){.card{interpolate-size:allow-keywords}.card::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}.card[open]::details-content{height:auto}}
 /* the grayed-out card for the tool being made */
-.soon{background:#3a363199;border:1px dashed #d8d3ca80;color:#d8d3ca}.soon .blank{aspect-ratio:16/9;display:grid;place-items:center;background:#8a858033}.soon svg{width:44px}.soon .state{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;border:1px dashed #d8d3ca80;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;max-width:none;margin-bottom:0}
+.card.soon{background:#3a363199;border:1px dashed #d8d3ca80;color:#d8d3ca}.soon svg{width:64px}
 .icon{display:block;border-radius:22.5%;overflow:hidden;aspect-ratio:1}.btn.small{min-height:44px;padding:0 14px;font-size:12px}
 /* story */
 .pad{padding:84px var(--g)}
@@ -62,7 +66,7 @@ summary::after{content:"";grid-area:1/2/3/3;width:18px;height:18px;background:li
 pre{margin:14px 0 0;padding:20px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 Poppins,sans-serif;background:var(--cream)}
 .more{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 36px;padding:26px var(--g)}.more h2{margin-inline-end:auto}.more a{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}.more .icon{width:36px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding:26px var(--edge)}
-@media(max-width:900px){.open h1{font-size:clamp(31px,5.4vw,44px);white-space:normal}.apps{gap:18px;grid-template-columns:1fr 1fr}.soon{grid-column:1/-1}.soon .blank{display:none}.soon h2{margin-top:4px}}@media(max-width:1200px){.links .btn{padding:0 6px;letter-spacing:.06em}}@media(max-width:1060px){.card h2{font-size:20px}}
+@media(max-width:900px){.open h1{font-size:clamp(31px,5.4vw,44px);white-space:normal}.apps{gap:18px;grid-template-columns:1fr 1fr}.soon{grid-column:1/-1}}@media(max-width:1200px){.links .btn{padding:0 6px;letter-spacing:.06em}}@media(max-width:1060px){.card h2{font-size:20px}}
 @media(min-width:861px) and (min-height:600px){.show{position:sticky;top:24px}.view img{max-height:min(640px,calc(100vh - 230px))}}
 @media(max-width:860px){.body{grid-template-columns:minmax(0,1fr);gap:44px}}
 @media(max-width:640px){.pad{padding-block:60px}header{flex-direction:column;gap:0;padding-top:16px}.logo{font-size:26px}nav{gap:0 18px;justify-content:center}nav a{letter-spacing:.06em}.apps,.tale{grid-template-columns:minmax(0,1fr)}.write{padding-block:80px}.tale figure{min-height:0;aspect-ratio:4/5}.write{padding-block:80px}.top{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:20px 44px}.top .icon{width:84px;margin-top:0}.acts .btn{flex:1 1 100%}.body{padding-block:36px 60px}.show{padding:16px}.tabs button{padding:0 8px}footer{flex-direction:column}}
@@ -82,10 +86,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join(''), li=a=>a.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 const icon=t=>`<span class="icon" aria-hidden="true">${t.icon}</span>`;
-const card=t=>`<article class="card"><a href="#${t.id}" tabindex="-1" aria-hidden="true"><img src="${t.shots[0][0]}" alt=""></a><h2><a href="#${t.id}">${icon(t)}${esc(t.name)}</a></h2><p>${esc(t.gain)}</p><div class="links"><a class="btn small" href="#${t.id}" aria-label="See the tool: ${esc(t.name)}">See the tool</a>${t.prompt?`<a class="btn line small" href="#${t.id}-prompt" aria-label="Get the prompt for ${esc(t.name)}">Get the prompt</a>`:`<a class="btn line small" href="${t.link}" target="_blank" rel="noopener" aria-label="Open ${esc(t.name)}">Open the app</a>`}</div></article>`;
+const card=t=>`<details class="card" name="tool"><summary>${icon(t)}<h2>${esc(t.name)}</h2><span class="state"><span class="moretext">Click to see more</span><span class="less">Close</span></span></summary><div class="pull"><img src="${t.shots[0][0]}" alt="${esc(t.shots[0][2])}"><p>${esc(t.gain)}</p><div class="links"><a class="btn small" href="#${t.id}" aria-label="See the tool: ${esc(t.name)}">See the tool</a>${t.prompt?`<a class="btn line small" href="#${t.id}-prompt" aria-label="Get the prompt for ${esc(t.name)}">Get the prompt</a>`:`<a class="btn line small" href="${t.link}" target="_blank" rel="noopener" aria-label="Open ${esc(t.name)}">Open the app</a>`}</div></div></details>`;
 const row=(h,s,b,x='')=>`<details ${x}><summary><b>${h}</b><span>${s}</span></summary><div class="in">${b}</div></details>`;
 // the last card holds the place of the next tool; delete it when nothing is on the way
-const soon='<article class="card soon"><div class="blank"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="9" stroke-dasharray="5 5"/><path d="M24 16v16M16 24h16"/></svg></div><h2>New tool on the way</h2><p>I’m building the next one now. Check back soon to see what it is.</p><p class="state">Being made</p></article>';
+const soon='<article class="card soon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10.5" stroke-dasharray="4 4"/><path d="M24 17v14M17 24h14"/></svg><h2>New tool on the way</h2><span class="state">Being made</span></article>';
 $('apps').innerHTML=TOOLS.map(card).join('')+soon;
 const head=t=>`${icon(t)}<div><p class="hand">${esc(t.ask)}</p><h1>${esc(t.name)}</h1><p class="value">${esc(t.value)}</p><ul class="helps">${t.helps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><a class="btn" href="${t.link}" target="_blank" rel="noopener">${esc(t.linkText)}</a>${t.second?`<a class="btn line" href="${t.second[0]}" target="_blank" rel="noopener">${esc(t.second[1])}</a>`:''}${t.prompt?`<a class="btn line" href="#${t.id}-prompt">Get the prompt</a>`:''}</div></div>`;
 const page=t=>`<div class="body"><figure class="show"><div class="tabs" role="group" aria-label="Screenshots">${t.shots.map((s,i)=>`<button data-s="${i}" aria-pressed="${!i}">${esc(s[1])}</button>`).join('')}</div><div class="view">${t.shots.map((s,i)=>`<img src="${s[0]}" alt="${esc(s[2])}"${i?' hidden':''}>`).join('')}</div><figcaption>${esc(t.sample)}</figcaption></figure>
