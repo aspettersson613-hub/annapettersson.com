@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="bold"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Productivity Dashboard (sample)</title>
+<meta name="claude:search" content="A sample of a personal productivity dashboard built with Claude, filled with a made-up Google Calendar and Gmail inbox. Try the tasks, calendar, priority email, life admin and content plan, then copy the prompt to build your own version.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#fff,#121012);--bg:light-dark(#fff,#121012);--ink:light-dark(#121012,#f6f1f3);--soft:light-dark(#5f585c,#b7adb1);--line:light-dark(#e2dcdf,#3a3337);--wash:light-dark(#f6f3f4,#221e20);--em:#ff9db5;--onem:#1d0a11;--pink:light-dark(#ffd6e0,#4b1d2b);--onpink:light-dark(#2a0a13,#ffe4eb);--emtint:light-dark(#ecebee,#37333a);--red:light-dark(#b3122f,#ff9db0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:800}
+.soft{color:var(--soft)}small,.sm{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;align-items:stretch;padding:0 max(16px,calc(50vw - 620px));gap:4px}
+nav a{display:flex;align-items:center;min-height:56px;padding:0 16px;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav b{margin-inline-start:7px;font-weight:600;font-size:14px;opacity:.75}
+nav button{margin-inline-start:auto;font-weight:600;padding:0 12px;min-height:44px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) 16px 90px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head p{margin-top:8px;font-size:17px}
+#bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--wash);padding:12px 16px;margin-bottom:20px}
+#bar p{flex:1 1 260px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.link{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px;display:inline-flex;align-items:center}
+#quick{display:flex;border:2px solid var(--ink);margin-bottom:22px}
+#quick input{flex:1;border:0;background:none;padding:0 16px;min-height:54px;font-size:17px;outline-offset:-5px}
+#quick button{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:600}
+.hint{margin:-14px 0 22px}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.sec{padding:clamp(16px,2.2vw,28px)}.sec:first-child{border:2px solid var(--ink)}.sec.wide{grid-column:1/-1}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:12px}.sh h2{font-size:30px}
+.wide ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.wk{margin-top:22px}.wk button{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;width:100%;text-align:start;padding:10px 0;min-height:44px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.wk span{overflow-wrap:anywhere}
+.mic{display:inline-flex;align-items:center;justify-content:center;gap:8px}.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+#quick button.mic{background:var(--em);color:var(--onem)}#fab{display:none}
+.live{background:var(--em)!important;color:var(--onem)!important;box-shadow:none!important}#sx{min-height:130px;font-size:18px}
+.em{background:var(--em);color:var(--onem)}.pk{background:var(--pink);color:var(--onpink)}
+.em .soft,.pk .soft{color:inherit;opacity:.82}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;min-height:44px;flex-wrap:wrap}
+.task{display:flex;gap:4px;align-items:flex-start;border-top:1px solid var(--line)}
+.task .ck{flex:none;width:44px;min-height:50px;display:grid;place-items:center;margin-inline-start:-10px}
+.ck i{width:22px;height:22px;border:2px solid var(--ink);display:grid;place-items:center}
+.ck:hover i{background:var(--emtint)}
+.done .ck i{background:var(--em);border-color:var(--em)}
+.done .ck i::after{content:"";width:5px;height:10px;border:solid var(--onem);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task .bd{flex:1;text-align:start;padding:12px 0;min-height:50px;overflow-wrap:anywhere}
+.done .bd>span:first-child{text-decoration:line-through;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--soft)}
+.late{color:var(--red);font-weight:600}.hi{font-weight:800}
+.flag{display:inline-block;background:var(--pink);color:var(--onpink);font-size:13px;font-weight:600;padding:0 7px;margin-inline-start:8px}
+.lv{flex:none;align-self:center;min-height:44px;min-width:84px;padding:0 4px;display:grid;place-items:center;font-size:14px;font-weight:600}.lv span{padding:3px 10px;width:100%;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.lv.l-1 span{background:var(--pink);color:var(--onpink);box-shadow:none}.lv.l-2 span{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.lv.l-3 span{background:var(--wash);box-shadow:none}.lv:hover span{box-shadow:inset 0 0 0 2px var(--em)}
+.per{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-top:24px}.per h2{font-size:26px}#pn{flex:none}.tt{justify-content:space-between}
+.mv{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px;flex:none;align-self:center}
+.day0{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding:10px 0 18px}.grp .day0 h3{display:block;padding:12px 0 0;line-height:1.25}.day0 h3 span{display:block;color:var(--soft);font-weight:500}.day0 li:first-child{border-top:0}.day0>p{padding-top:12px}
+.bar{height:10px;background:var(--wash);margin:4px 0 6px}.bar i{display:block;height:100%;background:var(--em)}
+#alarm{position:fixed;z-index:20;inset-inline:0;top:0;background:var(--em);color:var(--onem);padding:calc(16px + env(safe-area-inset-top)) 16px 16px;border-bottom:2px solid var(--onem)}#alarm div{max-width:1208px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}#alarm p{flex:1 1 260px;font-size:20px;font-weight:800}
+.grp{margin-top:26px}.grp h3{display:flex;gap:8px;padding-bottom:8px}.grp h3 span{color:var(--soft);font-weight:500}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.ev time{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}.ev p{font-weight:600;overflow-wrap:anywhere}
+.ev.past{opacity:.6}.ev.now p::after{content:"Now";background:var(--onem);color:#fff;font-size:13px;padding:0 7px;margin-inline-start:8px}
+.ml{padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.ml .f{display:flex;justify-content:space-between;gap:12px;font-size:14px}.ml .f b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ml .f span{flex:none}
+.ml p{overflow-wrap:anywhere}.ml .s{font-weight:600}.ml .act{display:flex;gap:0 18px;flex-wrap:wrap;align-items:center}.ml .act .btn{margin-top:6px;font-size:14px}
+.empty{padding:14px 0;max-width:46ch}.empty .btn{margin-top:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tools input,.tools select,dialog input,dialog select,dialog textarea{min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 12px;border-radius:0}
+.tools input{flex:1 1 180px}
+.seg{display:flex;border:2px solid var(--ink)}.seg button{padding:0 15px;min-height:40px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}.board .grp{margin:0}
+.chip{display:block;width:100%;text-align:start;font-size:13px;line-height:1.35;padding:2px 5px;margin-top:2px;background:var(--emtint);color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--ink)}
+.month>b{padding:8px;font-size:14px;border-bottom:2px solid var(--ink)}
+.cell{min-height:112px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:5px;text-align:start;display:block;vertical-align:top;font-size:13px}
+.cell:hover{background:var(--wash)}.cell:nth-child(7n+1){border-inline-start:0}
+.cell{display:flex;flex-direction:column}.cell>u{text-decoration:none;font-weight:600;font-size:14px;width:28px;height:28px;display:grid;place-items:center}
+.out>u{color:var(--soft);font-weight:400}.tod>u,.tod>strong{background:var(--em);color:var(--onem)}
+.sel{box-shadow:inset 0 0 0 3px var(--em)}
+.week{border:2px solid var(--ink);display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr))}
+.week>.wh{padding:8px 6px;border-inline-start:1px solid var(--line);border-bottom:2px solid var(--ink);text-align:start;font-size:14px}
+.wh strong{font-size:20px;display:inline-block;padding:0 5px;margin-inline-start:-2px}
+.week>i{border-bottom:2px solid var(--ink)}
+.col{position:relative;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 46px)}
+.hrs{position:relative;font-size:13px;color:var(--soft)}.hrs span{position:absolute;inset-inline-end:6px;transform:translateY(-3px)}
+.col .bl{position:absolute;background:var(--emtint);border:1px solid var(--bg);padding:3px 5px;font-size:13px;line-height:1.25;overflow:hidden;text-align:start;display:flex;flex-direction:column}
+.col .nowl{position:absolute;inset-inline:0;border-top:2px solid var(--red);z-index:2}
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 30px}
+.year h3 button{font-weight:800;min-height:44px}.year h3 span{color:var(--soft);font-weight:500;font-size:14px;margin-inline-start:8px}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:13px;text-align:center}
+.mini button{padding:4px 0;min-height:30px;font-variant-numeric:tabular-nums}.mini button:hover{outline:2px solid var(--em)}.mini .l1{background:light-dark(#ffeaf0,#38202a)}.mini .l2{background:light-dark(#ffc6d5,#7a3a50)}.mini .l3{background:var(--em);color:var(--onem)}.mini .td{outline:2px solid var(--ink);font-weight:800}
+#cal{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}#zo,#zi{font-size:22px;line-height:1;min-width:46px}.seg button:disabled{opacity:.35;cursor:default}
+.one .col{background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 64px)}.year section{scroll-margin-top:80px}.week.one{grid-template-columns:52px minmax(0,1fr)}.one .bl{font-size:15px;padding:6px 10px}.chip[data-a],.bl{cursor:pointer}.chip[data-a]:hover,.bl:hover{outline:2px solid var(--em)}
+.et{font-weight:600;text-align:start;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}.et:hover{text-decoration-color:currentColor}.ev>div{display:flow-root}.ev .et{display:block}
+.ev.now .et::after{content:"Now";background:var(--onem);color:#fff;font-size:13px;padding:0 7px;margin-inline-start:8px;display:inline-block}
+#pop{max-height:min(80dvh,720px);overflow:auto;-webkit-user-select:text;user-select:text}#pop h2{font-size:26px;padding-inline-end:76px;margin-bottom:14px;overflow-wrap:anywhere}
+.x{position:absolute;inset-inline-end:16px;top:12px;min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.plist button{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;width:100%;text-align:start;padding:12px 0;min-height:48px;border-top:1px solid var(--line);overflow-wrap:anywhere}.plist button:hover{background:var(--wash)}.plist time{font-weight:800;white-space:nowrap}
+#pop .end{margin-top:18px}dl{margin:0}dl div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.panel{margin-top:26px;border:2px solid var(--ink)}.panel>div{padding:clamp(16px,2.2vw,26px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
+.cols .pk{padding:clamp(16px,2.2vw,28px)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.app:first-child{border-top:2px solid var(--ink)}
+.st{font-weight:600;font-size:14px;display:inline-block;padding:1px 8px;background:var(--wash)}.st.ok{background:var(--em);color:var(--onem)}
+dialog{border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));padding:24px}
+dialog::backdrop{background:#121012aa}
+dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:14px}dialog .w{grid-column:1/-1}
+dialog input,dialog select,dialog textarea{width:100%;font-size:16px;font-weight:400}dialog textarea{padding:10px 12px;min-height:84px}
+dialog .cb{display:flex;align-items:center;gap:10px;min-height:44px}dialog .cb input{width:22px;min-height:22px;height:22px;accent-color:var(--em)}
+.end{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#toast{position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 18px;display:flex;gap:16px;align-items:center;min-height:48px;width:max-content;max-width:calc(100vw - 32px)}
+.go{margin-bottom:22px}.op{display:none}.head .link{padding-top:4px}.po{background:var(--pink)!important;color:var(--onpink)!important}
+.wrap{white-space:pre-line;overflow-wrap:anywhere;font-weight:400}.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rep,#prop,#talk,#pst{width:min(640px,calc(100vw - 24px));max-height:min(90dvh,900px);overflow:auto}#rep summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#r-them{max-height:240px;overflow:auto;background:var(--wash);padding:12px}
+.chg{display:flex;gap:10px}.chg input{flex:1}button:disabled{opacity:.45;cursor:default}
+#prop h2,#talk h2{font-size:26px;padding-inline-end:76px;margin-bottom:14px}#prop .end{margin-top:18px}.pf{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.pf>*{flex:0 1 auto;width:auto!important}.pf label{flex:1 1 100px}#p-note{margin:14px 0 6px}
+#prop .tools{margin-bottom:10px}.prow{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}.prow>input{width:24px;height:24px;min-height:24px;margin-top:10px;accent-color:var(--em)}.prow [data-f=title]{font-weight:600}.prow p{margin-top:4px}.prow p:empty{display:none}
+.shot{display:block;max-width:100%;max-height:220px;border:1px solid var(--line)}
+#t-log{max-height:42dvh;overflow:auto;display:grid;gap:12px}#t-log>li{max-width:88%;justify-self:start;background:var(--wash);padding:10px 14px;overflow-wrap:anywhere}#t-log>.me{justify-self:end;background:var(--emtint)}.did{font-size:14px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}#t-log .btn{margin-top:6px;display:flex}#toast button{color:inherit}#tf textarea{min-height:64px}
+#cfm input{flex:1 1 260px}.top5{padding:10px 0;overflow-wrap:anywhere}.top5 a{font-weight:600}.top5 span{display:block}.top5 i{display:block;height:8px;background:currentColor;margin-top:5px}
+@media(max-width:760px){.prow{gap:10px}.prow .pf>*{flex:1 1 104px;padding:0 6px;font-size:15px}#prop .seg{flex:1 1 100%}#prop .seg button{flex:1;padding:0 6px}#pst,#prop,#talk,#rep{padding:20px 16px}.xp{display:none!important}.op{display:inline-flex}.go .btn{flex:1 1 40%;padding:0 8px}.chg{flex-wrap:wrap}.chg input{flex:1 1 100%}
+.day0{grid-template-columns:minmax(0,1fr)}.day0 h3 span{display:inline;margin-inline-start:6px}.lv{min-width:70px}.tt .seg{flex:1 1 100%}.tt .seg button{flex:1;padding:0 6px}.tt .btn{flex:1}
+
+nav{position:fixed;top:auto;bottom:0;inset-inline:0;padding:0;border:0;border-top:2px solid var(--ink);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;justify-content:center;padding:0 1px;font-size:13px}nav b,nav button{display:none}
+main{padding-bottom:190px}#toast{bottom:142px}
+.secs,.cols{grid-template-columns:minmax(0,1fr)}.secs{gap:24px}
+#quick .mic{display:none}#fab{display:inline-flex;position:fixed;z-index:4;inset-inline-end:16px;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--em);color:var(--onem);border:2px solid var(--onem);font-weight:600;min-height:54px;padding:0 20px}
+.cell{min-height:58px;padding:2px;align-items:center}.cell .chip{pointer-events:none;font-size:0;height:6px;padding:0;margin-top:3px;width:70%}.cell small{display:none}.mini button{min-height:40px;font-size:15px}#pop{margin:auto 0 0;width:100vw;max-width:none;border-width:2px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.month>b{padding:6px 0;text-align:center}
+#quick button{padding:0 16px}.app{grid-template-columns:minmax(0,1fr)}
+}
+/* cards and grids */
+.year section{padding:8px 14px 14px}
+.sec:first-child,.month,.week,#quick,.seg,.lv:not(.l-1):not(.l-3) span,.year section,.btn.line{background:var(--bg)}.seg [aria-pressed=true]{background:var(--ink)}.btn.line{color:var(--ink)}#alarm .btn.line{background:none;color:inherit}#bar,.st:not(.ok),.bar{background:var(--bg)}
+.lt{background:var(--bg);border:2px solid var(--ink)}
+/* bold colour */
+:root{color-scheme:light!important}
+.hero{position:relative;margin-bottom:22px;overflow:hidden}.hero .head{margin:0;position:relative;z-index:1}.hero svg{position:absolute}
+.bold{--page:#fff;--bg:#fff;--ink:#26306b;--soft:#565f8f;--line:#dfe3f5;--wash:#f3f5ff;--em:#ffe9b0;--onem:#26306b;--pink:#ffd8c8;--onpink:#47281d;--emtint:#dfeaff;--red:#b23a22}
+.bold body{font-family:"Rethink Sans",system-ui,sans-serif}
+.bold nav{border-bottom:0}.bold nav a[aria-current]{background:#5063cf;color:#fff}
+.bold .hero{background:#d3dbff;color:#26306b;margin:calc(-1*clamp(20px,3vw,36px)) calc(50% - 50vw) 24px;padding:clamp(30px,4.5vw,60px) max(16px,calc(50vw - 604px));min-height:340px}
+.bold .hero h1{font-size:clamp(44px,7vw,84px);max-width:7.4em;line-height:.98}.bold .hero .soft{color:#434d86}
+.bold .hero .a3{display:block;right:0;bottom:0;height:100%;width:min(56%,760px)}
+.bold .btn{background:#5063cf;color:#fff;border-radius:12px;min-height:48px}.bold .btn.line{background:#fff;color:#5063cf;box-shadow:inset 0 0 0 2px #5063cf}
+.bold :is(.sec,.cols .pk,.panel){border-radius:22px;border:0!important}.bold .sec:first-child{background:#f3f5ff}
+.bold .lt{background:#ffe9b0}.bold .lt .soft{color:#575a6b}
+.bold :is(#quick,.seg,.tools input,.tools select,dialog input,dialog select,dialog textarea){border-radius:12px;border-color:#5063cf;overflow:hidden}.bold #quick button:not(.mic){background:#5063cf}.bold .seg [aria-pressed=true]{background:#5063cf;color:#fff}
+.bold :is(.lv span,.st){border-radius:8px}.bold .lv:not(.l-1) span{background:#fff}.bold .lv.l-2 span{box-shadow:inset 0 0 0 2px #5063cf}.bold .ck i{border-radius:7px;border-color:#5063cf;background:#fff}.bold .done .ck i{background:var(--em)}
+.bold :is(.month,.week,.year section){border:2px solid #5063cf;border-radius:16px;overflow:hidden}.bold :is(.chip,.bl){border-radius:7px}.bold dialog{border:0;border-radius:22px}.bold #fab{border:0;border-radius:14px}
+.bold .mini .l1{background:#eaf0ff}.bold .mini .l2{background:#c3d6ff}.bold .mini button{border-radius:7px}
+#bar{background:#f3f5ff;border-radius:16px}.bold :is(.bar,.st:not(.ok)){background:#e6eaff}.bold .bar,.bold .bar i{border-radius:9px}#bar:not([hidden])~[data-v=today] .hero{margin-top:0}
+@media(max-width:760px){.bold .hero{min-height:450px}.bold .hero .a3{width:100%;height:240px}}
+</style></head><body>
+<nav aria-label="Dashboard"><a href="#today">Today</a><a href="#tasks">Tasks<b id="nT"></b></a><a href="#calendar">Calendar</a><a href="#email">Email<b id="nE"></b></a><a href="#life">Life<b id="nL"></b></a><a href="#content">Content</a><a href="#apps" class="xp">Apps</a><button data-a="refresh" id="rf">Refresh</button></nav>
+<main>
+<div id="bar" hidden></div>
+<div data-v="today"><div class="hero"><svg class="a3" viewBox="0 0 760 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="500" cy="190" r="140" fill="#ffe9b0"/><path d="M500 50a140 140 0 0 1 0 280z" fill="#ffd8c8"/><path d="M170 340a110 110 0 0 1 220 0z" fill="#ffbfa6"/><path d="M280 230a110 110 0 0 1 110 110H280z" fill="#f7a78c"/><path d="M330 340c0-62 72-62 72 0zM402 340c0-62 72-62 72 0zM474 340c0-62 72-62 72 0zM546 340c0-62 72-62 72 0zM618 340c0-62 72-62 72 0zM690 340c0-62 72-62 72 0z" fill="#b5d3f7"/><path d="M640 0h120v120A120 120 0 0 1 640 0z" fill="#fff"/><path d="M700 0h60v60a60 60 0 0 1-60-60z" fill="#ffd3e2"/></svg><div class="head"><div><h1 id="date">Today</h1><p id="sum" class="soft">Loading your day.</p><a class="link" id="lt" href="#life" hidden></a></div></div></div>
+<div class="tools go"><button class="btn" data-a="plan">Plan my day</button><button class="btn line" data-a="talk" id="tk">Talk through my day</button><button class="btn line" data-a="photo">Add from a photo</button><a class="link op" href="#apps">Connected apps</a></div>
+<div class="secs"><section class="sec" aria-label="Tasks"><div class="sh"><h2>Tasks</h2><a class="link" href="#tasks">All tasks</a></div><div id="slotA"></div><div id="tToday"></div></section>
+<section class="sec lt" aria-label="Calendar"><div class="sh"><h2>Calendar</h2><a class="link" href="#calendar">Full calendar</a></div><div id="tEv"></div></section>
+<section class="sec pk wide" aria-label="Email"><div class="sh"><h2>Email</h2><a class="link" href="#email">All email</a></div><div id="tMl"></div></section></div></div>
+<div data-v="tasks" hidden><div class="head"><h1>Tasks</h1></div><div id="slotB"><div id="qw"><form id="quick"><input id="q" autocomplete="off" aria-label="Add a task" placeholder="Add a task"><button type="button" data-a="speak" class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Speak</button><button>Add</button></form><p class="hint soft sm">Say or type it with the day and time, such as “Remind me to call the dentist tomorrow at 3pm”.</p></div></div>
+<div class="tools tt"><div class="seg" id="tv"><button data-a="tview" data-k="today">Today</button><button data-a="tview" data-k="week">Week</button><button data-a="tview" data-k="month">Month</button><button data-a="tview" data-k="all">All</button></div><button class="btn line" data-a="prio" id="pr">Prioritize for me</button></div><div class="per" id="per"><h2 id="pt"></h2><div class="seg" id="pn"><button data-a="tmv" data-k="-1">Prev</button><button data-a="tmv" data-k="1">Next</button></div></div><div id="tl"></div></div>
+<div data-v="calendar" hidden><div class="head"><h1 id="ct">Calendar</h1></div><div class="tools"><div class="seg" id="cv"><button data-a="cal" data-k="day">Day</button><button data-a="cal" data-k="week">Week</button><button data-a="cal" data-k="month">Month</button><button data-a="cal" data-k="year">Year</button></div><div class="seg" role="group" aria-label="Zoom"><button data-a="zoom" data-k="-1" id="zo" aria-label="Zoom out">−</button><button data-a="zoom" data-k="1" id="zi" aria-label="Zoom in">+</button></div><div class="seg"><button data-a="mv" data-k="-1" aria-label="Previous">Prev</button><button data-a="mv" data-k="0">Today</button><button data-a="mv" data-k="1" aria-label="Next">Next</button></div><select id="cf" aria-label="Which calendar"></select></div><p id="cs" class="soft sm" role="status"></p><div id="cal"></div></div>
+<div data-v="email" hidden><div class="head"><div><h1>Email</h1><p id="es" class="soft"></p></div><button class="btn" data-a="rank" id="rk">Sort again with Claude</button></div><div class="cols"><section class="pk" id="ep"></section><section><div class="tools"><input id="eq" type="search" placeholder="Search these emails" aria-label="Search emails"></div><div id="eo"></div></section></div></div>
+<div data-v="life" hidden><div class="head"><div><h1>Life</h1><p id="ls" class="soft" role="status"></p></div><button class="btn" data-a="scan" id="lb">Check again</button></div><div id="lv"></div></div>
+<div data-v="content" hidden><div class="head"><h1>Content</h1><button class="btn line" data-a="ideas" id="ci">Give me ideas</button></div><form id="cfm" class="tools"><input id="ca" autocomplete="off" aria-label="Post idea" placeholder="Post idea, such as “Korea haul friday 6pm”"><select id="cp" aria-label="Where to post"><option value="both">Instagram and TikTok</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select><button class="btn">Add</button></form><div id="cw"></div></div>
+<div data-v="apps" hidden><div class="head"><div><h1>Apps</h1><p class="soft">What feeds this dashboard, and whether it is working.</p></div></div><div id="ap"></div></div>
+</main>
+<button id="fab" data-v="today tasks" data-a="speak" class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Speak a task</button>
+<dialog id="pop" aria-label="Calendar details"><button class="x" data-a="closePop" aria-label="Close">Close</button><div id="pb"></div></dialog>
+<dialog id="spk" aria-label="Speak your tasks"><form id="sf" method="dialog"><h2 class="w">Speak your tasks</h2><p class="w" id="sh" role="status"></p><label class="w">What you said<textarea id="sx" placeholder="Remind me at 4 p.m. to call the dentist, and buy milk on Friday"></textarea></label><p class="w soft" id="sg"></p><div class="w end"><button class="btn" id="sa">Add tasks</button><button class="btn line" type="button" id="sm" data-a="listen">Start talking</button><button class="link" type="button" data-a="closeSpk">Cancel</button></div></form></dialog>
+<dialog id="dlg" aria-label="Edit task"><form id="ef" method="dialog"><h2 class="w">Edit task</h2><label class="w">Task<input id="e-title" required></label><label>Due date<input id="e-due" type="date"></label><label>Time<input id="e-time" type="time"></label><label>Area<input id="e-area" list="areas" autocomplete="off"><datalist id="areas"></datalist></label><label>Repeats<select id="e-repeat"><option value="">Never</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></label><label class="w">Notes<textarea id="e-notes"></textarea></label><label>Remind me<select id="e-remind"><option value="">No reminder</option><option value="0">At that time</option><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label><label>Priority<select id="e-lvl"><option value="0">Not set</option><option value="1">High</option><option value="2">Medium</option><option value="3">Low</option></select></label><div class="w end"><button class="btn" value="save">Save</button><button class="link" type="button" data-a="closeDlg">Cancel</button><button class="link late" type="button" data-a="del" style="margin-inline-start:auto">Delete</button></div></form></dialog>
+<dialog id="rep" aria-labelledby="r-h"><form id="rf2" method="dialog"><h2 class="w" id="r-h">Reply</h2><p class="w sm wrap" id="r-to"></p><details class="w" id="r-more"><summary>Read their email</summary><p id="r-them" class="wrap"></p></details><label class="w">Your reply<textarea id="r-body" rows="9"></textarea></label><p class="w soft sm" id="r-note" role="status"></p><div class="w chg" id="r-cw"><input id="r-change" autocomplete="off" aria-label="Ask Claude for a change" placeholder="Ask for a change, such as shorter"><button class="btn line" type="button" data-a="rre" id="r-re">Rewrite</button></div><label class="w cb" id="r-allw" hidden><input type="checkbox" id="r-all"><span id="r-alln" class="wrap"></span></label><div class="w end"><button class="btn" id="r-send">Send</button><button class="btn line" type="button" data-a="rsave" id="r-save">Save to Gmail drafts</button><button class="link" type="button" data-a="rclose">Cancel</button></div></form></dialog>
+<dialog id="talk" aria-labelledby="t-h"><button class="x" data-a="tclose">Close</button><form id="tf" method="dialog"><h2 class="w" id="t-h"></h2><ul class="w" id="t-log" aria-live="polite"></ul><label class="w">Your turn<textarea id="tx"></textarea></label><p class="w soft sm" id="t-note" role="status"></p><div class="w end"><button class="btn" id="t-go">Send</button><button class="btn line" type="button" id="tm" data-a="listen">Start talking</button><button class="link" type="button" data-a="aloud" id="t-al" hidden></button></div></form></dialog>
+<dialog id="prop" aria-labelledby="p-h"><button class="x" data-a="pclose">Close</button><h2 id="p-h"></h2><div id="p-top"></div><p id="p-note" class="soft" role="status"></p><ul id="p-list"></ul><div class="end"><button class="btn" data-a="pcommit" id="p-go">Add</button><button class="btn line" data-a="ptasks" id="p-tasks">Only give my tasks these times</button></div></dialog>
+<dialog id="pst" aria-label="Post"><form id="of" method="dialog"><h2 class="w">Post</h2><label class="w">Idea<input id="o-idea" required></label><label>Day<input type="date" id="o-date"></label><label>Time<input type="time" id="o-time"></label><label>Where<select id="o-on"><option value="both">Instagram and TikTok</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select></label><label>Stage<select id="o-stage"><option value="0">Idea</option><option value="1">Filming</option><option value="2">Ready</option><option value="3">Posted</option></select></label><label class="w">Caption<textarea id="o-caption"></textarea></label><p class="w soft sm" id="o-n" role="status"></p><label class="w">Notes<textarea id="o-notes"></textarea></label><div class="w end"><button class="btn">Save</button><button class="btn line" type="button" data-a="pcap" id="o-cap">Write a caption</button><button class="link" type="button" data-a="oclose">Cancel</button><button class="link late" type="button" data-a="pdel" style="margin-inline-start:auto">Delete</button></div></form></dialog>
+<input type="file" id="pic" accept="image/*" hidden>
+<div id="alarm" role="alertdialog" aria-label="Reminder" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="make.js"></script><script src="app.js"></script>
+</body></html>
