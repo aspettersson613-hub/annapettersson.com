@@ -13,7 +13,7 @@ const TOOLS = [
   kind: 'Web app',
   photo: 'img/photo-barn.webp',
   ask: 'How do I get my life back on track?',
-  gain: 'Plan your 2027 in five guided steps, from looking back on 2026 to goals for each month. Then stay on track with three minutes each morning and night.',
+  gain: 'Go into 2027 with a plan, not just a vision board. Five guided steps turn your ideas into goals, and short daily check-ins keep you working on them.',
   value: 'Go into 2027 with a plan, not just a vision board. Five guided steps turn your ideas into goals, and short daily check-ins keep you working on them.',
   helps: ['Plan your 2027 with a word, a vision board and goals', 'Plan tomorrow in three minutes each night', 'Say it once and get your to-dos and top three'],
   icon: `<img src="img/journal-icon.svg" alt="">`,
