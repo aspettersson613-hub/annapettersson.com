@@ -1,6 +1,5 @@
 /* Every tool on the site lives in this list. To add one, copy a block, change the words, and add its pictures to img/.
    id       the end of its link, such as #reset-journal
-   ask      the one question it answers
    short    one line under the name on the Tools page
    gain     the description that opens below it
    value    the longer description at the top of the tool's own page, with three ways it helps in helps
@@ -13,7 +12,6 @@ const TOOLS = [
   name: 'Reset Journal',
   kind: 'Web app',
   photo: 'img/photo-barn.webp',
-  ask: 'How do I get my life back on track?',
   short: 'Plan your 2027, then stay on track with short daily check-ins.',
   gain: 'Go into 2027 with a plan, not just a vision board. Five guided steps turn your ideas into goals, and short daily check-ins keep you working on them.',
   value: 'Go into 2027 with a plan, not just a vision board. Five guided steps turn your ideas into goals, and short daily check-ins keep you working on them.',
@@ -51,7 +49,6 @@ const TOOLS = [
   name: 'Productivity Dashboard',
   kind: 'Claude artifact',
   photo: 'img/photo-cabin.webp',
-  ask: 'What does today need from me?',
   short: 'Your tasks, calendar, email and content plan on one page.',
   gain: 'Stop jumping between apps to plan one day. Your tasks, calendar, email and content sit on one page, sorted and ready to go.',
   value: 'Planning your day shouldn’t take up your morning. This brings everything into one page and does the sorting, so you can start on the work that matters.',
