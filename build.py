@@ -5,7 +5,7 @@
 
 Run it after changing anything:  python3 build.py
 """
-import re, shutil
+import hashlib, re, shutil
 from pathlib import Path
 here = Path(__file__).parent; out = here / 'docs'
 # The address people visit
@@ -44,6 +44,12 @@ for n, t, d, i in (('dashboard', 'Productivity Dashboard (sample)', 'A sample da
     head(f'{n}/index.html', t, d, f'img/share-{i}.png', f'../img/{i}-icon.svg')
 shutil.copytree(here / 'extra', out, dirs_exist_ok=True)
 edit(out / '404.html', [('href="/"', f'href="{URL}"')])
+# Browsers keep files for a while. A new address for each changed script means nobody sees a new page with old scripts.
+for p in out.rglob('*.html'):
+    def fresh(m):
+        f = p.parent / m[1]
+        return f'src="{m[1]}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"' if f.is_file() else m[0]
+    p.write_text(re.sub(r'src="([\w./-]+\.js)"', fresh, p.read_text('utf8')), 'utf8')
 if DOMAIN: (out / 'CNAME').write_text(DOMAIN + '\n')
 (out / '.nojekyll').write_text('')
 print('Built', sum(f.is_file() for f in out.rglob('*')), 'files')
