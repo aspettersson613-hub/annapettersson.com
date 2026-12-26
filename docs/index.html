@@ -50,7 +50,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 30px}nav a{min-height:44px;display:flex;al
 .icon{display:block;border-radius:22.5%;overflow:hidden;aspect-ratio:1}.btn.small{min-height:44px;padding:0 14px;font-size:12px}
 /* story */
 .pad{padding:84px var(--g)}
-.tale{display:grid;grid-template-columns:1fr 1fr}.tale figure{position:relative;min-height:600px}.tale figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:46% 30%}
+/* the photo column keeps the photo's own shape, so Anna shows head to toe */
+.tale{--w:clamp(360px,calc((100vh - 165px)*.8),46vw);display:grid;grid-template-columns:var(--w) minmax(0,1fr)}.tale figure{position:relative;min-height:calc(var(--w)*1.2)}.tale figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:42% 100%}
 .tale>div{background:#e9c9a6;padding:64px max(24px,calc(50vw - 600px)) 64px clamp(28px,5vw,76px);display:grid;align-content:center;gap:16px}.tale .hand{font-size:54px}.tale h1{font-size:clamp(40px,4.6vw,60px);border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:6px}.tale p{max-width:34em}
 .more h2{font:600 23px/1.2 "Source Serif 4",Georgia,serif}
 .write{color:#fff;text-align:center;text-shadow:0 0 14px #000a;padding-block:110px;position:relative;isolation:isolate;display:grid;justify-items:center;gap:14px}.write h1{font-size:clamp(38px,4.2vw,54px)}.write .btn{margin-top:10px;text-shadow:none;background:#231b14cc;border-color:#fff;color:#fff}.write .btn:hover{background:#fff;color:var(--ink)}.write :focus-visible{outline-color:#fff}
