@@ -2,17 +2,16 @@
    id       the end of its link, such as #reset-journal
    ask      the one question it answers
    gain     the short description on the Tools page
-   value    the longer description on the Prompts page, with three ways it helps in helps
+   value    the longer description at the top of the tool's own page, with three ways it helps in helps
    icon     a square picture, or an <svg> drawn on a 200 by 200 grid
    shots    [picture, tab name, description]; phone is the tall picture on small screens
-   prompt   only for artifacts; leave it out and the "Build your own" part disappears */
+   prompt   only for artifacts; leave it out and the prompt part disappears */
 const TOOLS = [
 {
   id: 'reset-journal',
   name: 'Reset Journal',
   kind: 'Web app',
-  photo: 'img/photo-range.webp',
-  line: 'One journal to plan your 2027, reset your life and get back on track.',
+  photo: 'img/photo-barn.webp',
   ask: 'How do I get my life back on track?',
   gain: 'Plan your 2027 in five guided steps, from looking back on 2026 to goals for each month. Then stay on track with three minutes each morning and night.',
   value: 'Go into 2027 with a plan, not just a vision board. Five guided steps turn your ideas into goals, and short daily check-ins keep you working on them.',
@@ -50,7 +49,6 @@ const TOOLS = [
   name: 'Productivity Dashboard',
   kind: 'Claude artifact',
   photo: 'img/photo-cabin.webp',
-  line: 'My tasks, calendar, email and content plan on one page.',
   ask: 'What does today need from me?',
   gain: 'Stop jumping between apps to plan one day. Your tasks, calendar, email and content sit on one page, sorted and ready to go.',
   value: 'Planning your day shouldn’t take up your morning. This brings everything into one page and does the sorting, so you can start on the work that matters.',
