@@ -2,94 +2,100 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anna Pettersson</title>
-<meta name="claude:search" content="A personal portfolio website of AI tools built by Anna Pettersson: a guided journal, a productivity dashboard and a makeup organizer. Visitors pick a tool from its small icon and screenshot to read the inspiration, purpose and features, look through screenshots, open the tool, and copy a ready-made prompt to build the artifact in their own Claude. White page between deep aubergine banners, simple rows that expand. Also known as an AI portfolio, project showcase or maker site.">
+<meta name="claude:search" content="A personal portfolio website of AI tools built by Anna Pettersson: a guided journal, a productivity dashboard and a makeup organizer. Visitors pick a tool from its small icon and screenshot to read the inspiration, purpose and features, look through screenshots, open the tool, and copy a ready-made prompt to build the artifact in their own Claude. Dark silk opening with tall condensed serif headings and handwritten accents, then a warm cream page. Also known as an AI portfolio, project showcase or maker site.">
 <meta name="description" content="AI tools by Anna Pettersson: why I made each one, how it works, and prompts to build your own.">
-<meta name="theme-color" content="#2e0f27">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<meta name="theme-color" content="#2a2015">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Noto+Serif+Display:wdth,wght@62.5,600&family=Poppins:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light;--ink:#2e0f27;--soft:#6d5567;--line:#d9ccd5;--wash:#fbeaee;--hot:#c2255c;--g:max(20px,calc(50vw - 600px))}
+:root{color-scheme:light;--bg:#dcd5c8;--ink:#231b14;--soft:#574a3d;--line:#b5aa99;--cream:#f0eadc;--g:max(20px,calc(50vw - 600px));--edge:clamp(20px,3vw,44px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2,.logo{font-family:"Familjen Grotesk","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-h3{font-size:17px;font-weight:600;line-height:1.35}
-p{text-wrap:pretty;max-width:64ch}img,svg{display:block;width:100%;height:auto}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-header,main,footer{padding-inline:var(--g)}main{width:100%;flex:1;padding-bottom:88px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;background:var(--ink);color:#fff}
-.logo{font-size:24px;text-decoration:none;min-height:44px;display:flex;align-items:center}
-header a+a{font-weight:600;min-height:44px;display:flex;align-items:center}
-/* home */
-#home h1{font-size:clamp(42px,6.3vw,80px);margin:clamp(32px,4.4vw,56px) 0 16px;max-width:15em}
-.lead{font-size:20px;max-width:46em}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin:36px 0 60px}
-.app{text-decoration:none;display:block}
-.icon{display:block;border-radius:22.5%;overflow:hidden;aspect-ratio:1;transition:transform .2s}
-.app:hover .icon{transform:translateY(-6px)}.app:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.app h2{font-size:28px;margin:20px 0 5px}.app p,.sub{color:var(--soft)}
-#home .card{text-decoration:none;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 14px}.card .icon{grid-row:1/3;align-self:start}.card h2{font-size:23px;align-self:end}.card p{font-size:16px;line-height:1.35;color:var(--soft);margin-top:3px}
-.card>img{grid-column:1/-1;margin-top:16px;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px #2e0f2724;transition:transform .2s}.card:hover>img{transform:translateY(-4px)}.card:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-/* rows that expand */
-details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1.5px solid var(--ink)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:0 16px;align-items:center;padding:15px 0}summary::-webkit-details-marker{display:none}
-summary b{font-size:19px;font-weight:600;line-height:1.35}summary span{grid-column:1;font-size:15px;color:var(--soft)}
-summary::after{content:"";grid-area:1/2/3/3;width:20px;height:20px;background:linear-gradient(var(--ink) 0 0) center/100% 2.5px no-repeat,linear-gradient(var(--ink) 0 0) center/2.5px 100% no-repeat}details[open]>summary::after{background-size:100% 2.5px,0 0}
-summary:hover b{text-decoration:underline;text-underline-offset:4px}
-.in{padding:4px 0 28px}.in>p+p{margin-top:14px}.in .btn{margin-top:18px}
-.links a{display:flex;align-items:center;gap:14px;min-height:64px;font-weight:600}.links .icon{width:48px;flex:none}
-.list{display:grid;gap:16px}.list p{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1.5px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:var(--hot);border-color:var(--hot);color:#fff}.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--wash);border-color:var(--ink)}
+h1,h2,.name,.logo,summary b{font-family:"Noto Serif Display",Didot,Georgia,serif;font-weight:600;font-stretch:62.5%;line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance}
+.hand{font:400 46px/1 "Mrs Saint Delafield",cursive;text-transform:none;letter-spacing:0}
+h3{font-size:16px;font-weight:500;line-height:1.45}
+p{text-wrap:pretty;max-width:62ch}img,svg{display:block;width:100%;height:auto}a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.night :focus-visible,.tick :focus-visible{outline-color:var(--cream)}
+.night{background:#1d1510 url(img/bg-dark.webp) center/cover;color:var(--cream)}
+main{width:100%;flex:1}
+/* small capital labels, as in menus and links */
+nav a,.go,.btn,.tick{text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:500}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;padding:12px var(--edge)}
+.logo{font-size:27px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:0 30px}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover,nav a[aria-current],a:hover .go,.go:hover{text-decoration:underline;text-underline-offset:6px}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}.go::after{content:"";width:7px;height:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s,color .2s}.btn:hover,.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--cream)}
+.night .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}.night .btn:hover,.night .btn.line{background:none;color:var(--cream)}.night .btn.line:hover{background:var(--cream);color:var(--ink)}
+/* opening, with the tools in it */
+.open{text-align:center;padding:14px var(--g) 44px}.open .hand{font-size:52px;margin-inline:auto}.open h1{font-size:clamp(38px,5.1vw,68px);max-width:15.5em;margin:4px auto 0}.open>p:last-of-type{margin:14px auto 0}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px;text-align:start;margin-top:32px}
+.card{text-decoration:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-content:start}
+.card>img{grid-column:1/-1;aspect-ratio:16/9.6;object-fit:cover;object-position:top;margin-bottom:16px;outline:1px solid #f0eadc40;outline-offset:7px;transition:outline-color .2s}.card:hover>img{outline-color:currentColor}.body~.more .card>img{outline-color:var(--line)}
+.icon{display:block;border-radius:22.5%;overflow:hidden;aspect-ratio:1}.card .icon{grid-row:2/4;align-self:start;margin-top:5px}
+.card .name{font-size:28px;margin-top:4px}.card p{font-size:15px;line-height:1.5;margin-top:3px}.card .go{grid-column:2}
+.tick{background:var(--ink);color:var(--cream);overflow:hidden;padding:7px 0 14px;line-height:1;background:#1a120d}.tick::before{content:"";display:block;border-top:1px solid #f0eadc80;margin-bottom:13px}.tick div{display:flex;width:max-content;animation:t 80s linear infinite}.tick:hover div{animation-play-state:paused}.tick span{white-space:nowrap;padding-inline-end:16px}.tick span::after{content:"-";margin-inline-start:16px}@keyframes t{to{transform:translateX(-50%)}}
+/* story */
+.pad{padding:84px var(--g)}
+.tale{display:grid;grid-template-columns:1fr 1fr}.tale figure{background:url(img/bg-cream.webp) center/cover;padding:56px 24px;display:grid;place-items:center}.tale figure img{width:min(60%,250px);box-shadow:0 22px 50px #231b1470}
+.tale>div{background:#cf9a78 url(img/bg-satin.webp) center/cover;padding:64px max(24px,calc(50vw - 600px)) 64px clamp(28px,5vw,76px);display:grid;align-content:center;gap:16px}.tale .hand{font-size:54px}.tale h2{font-size:clamp(48px,5.6vw,76px);border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:6px}.tale p{max-width:34em}
+.whys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.whys h3,.more h2{font:600 28px/1 "Noto Serif Display",Didot,Georgia,serif;font-stretch:62.5%;text-transform:uppercase}.whys p{margin:12px 0 4px;font-size:15px}
+/* prompts */
+.prompts{text-align:center}.prompts h2{font-size:clamp(44px,5vw,64px)}.prompts>p{margin:16px auto 0}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}.pick{grid-template-rows:auto 1fr auto;border:1.5px solid #f0eadcb3;padding:28px 22px 18px;text-decoration:none;display:grid;justify-items:center;align-content:start;gap:12px;background:#1d151066;transition:background .2s}.pick:hover{background:#1d1510b3}.pick .name{font-size:28px}.pick p{font-size:15px;line-height:1.6}.pick .go{align-self:end}
+.write{background:#6b6b6b url(img/bg-silk.webp) center/cover;color:#fff;text-align:center;text-shadow:0 0 14px #000a;padding-block:110px;position:relative;isolation:isolate;display:grid;justify-items:center;gap:14px}.write h2{font-size:clamp(40px,4.4vw,56px)}.write .btn{margin-top:10px;text-shadow:none;background:#231b14cc;border-color:#fff;color:#fff}.write .btn:hover{background:#fff;color:var(--ink)}.write::before{content:"";position:absolute;inset:0;background:#1a120d66;z-index:-1}.write :focus-visible{outline-color:#fff}
 /* one tool */
-.top{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px 40px;align-items:center;margin:44px 0 56px}
-.top h1{font-size:clamp(38px,5vw,60px)}.top .sub{font-size:21px;margin:8px 0 14px}.top .sub+p{font-size:19px}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px 56px;align-items:start}
-.show{background:var(--wash);border-radius:20px;padding:20px;position:sticky;top:20px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs button{flex:1 1 auto;min-height:46px;padding:0 14px;border:1.5px solid var(--ink);border-radius:11px;background:none;font-weight:600;white-space:nowrap}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
-.view img{border-radius:8px;width:auto;max-width:100%;max-height:640px;margin:auto;box-shadow:0 0 0 1px #2e0f271a}.view img[hidden]{display:none}
-.show figcaption{font-size:15px;color:var(--soft);margin-top:12px}
-.note{font-size:15px;color:var(--soft);margin-top:18px}
-.steps{counter-reset:s;display:grid;gap:14px;margin-bottom:22px}.steps li{counter-increment:s;padding-inline-start:34px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;font-weight:600}.steps p{color:var(--soft)}
-.in .copy{margin:0;width:100%}
-pre{margin:12px 0 0;padding:18px;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Hanken Grotesk",sans-serif;background:var(--wash);border-radius:12px}
-.more{margin-top:80px}.more>h2{font-size:34px}.more .apps{grid-template-columns:repeat(auto-fill,minmax(170px,190px));margin:22px 0 0}.more .app h2{font-size:22px;margin-top:14px}.more .app p{font-size:16px;line-height:1.4}
-footer{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:24px}footer a{min-height:44px;display:flex;align-items:center}footer .logo{font-size:20px}header :focus-visible,footer :focus-visible{outline-color:#fff}
-@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.show{position:static}}
-@media(max-width:640px){main{padding-bottom:64px}.lead{font-size:18px}.top{grid-template-columns:minmax(0,1fr);gap:18px;margin:28px 0 36px}.top>.icon{width:120px}.top .btn{flex:1 1 100%}.show{padding:14px}.tabs button{padding:0 8px;font-size:15px}
-#home .apps,.more .apps{grid-template-columns:minmax(0,1fr);gap:18px;margin:28px 0 48px}.more .apps{margin-bottom:0}.app{display:grid;grid-template-columns:124px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:18px}.app .icon{grid-row:1/-1}.app h2,.more .app h2{grid-area:2/2;font-size:24px;margin:0 0 5px}.app p{grid-area:3/2;line-height:1.4}}
-@media(max-width:640px){#home .apps{gap:36px}}
-@media(min-width:641px) and (max-width:860px){#home .apps{gap:18px}#home .card{grid-template-columns:40px minmax(0,1fr);gap:0 10px}.card h2{font-size:18px}.card p{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 32px;align-items:center;padding:36px var(--g) 60px}.top h1{font-size:clamp(46px,6vw,80px)}.top .hand{font-size:44px;max-width:none}.top p+p{margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:start;padding:64px var(--g) 84px}
+.show{background:url(img/bg-cream.webp) center/cover;padding:26px}.tabs{display:flex;flex-wrap:wrap;margin-bottom:22px;background:var(--cream)}.tabs button{flex:1 1 auto;min-height:46px;padding:0 12px;border:0;background:none;white-space:nowrap;font-size:15px}.tabs [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.view img{width:auto;max-width:100%;max-height:640px;margin:auto;box-shadow:0 14px 40px #231b1459}.show figcaption{margin-top:20px;background:var(--cream);padding:6px 12px;width:max-content;max-width:100%;font-size:14px}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:4px 16px;align-items:center;padding:18px 0}summary::-webkit-details-marker{display:none}
+summary b{font-size:25px}summary span{grid-column:1;font-size:15px;color:var(--soft)}
+summary::after{content:"";grid-area:1/2/3/3;width:18px;height:18px;background:linear-gradient(var(--ink) 0 0) center/100% 1.5px no-repeat,linear-gradient(var(--ink) 0 0) center/1.5px 100% no-repeat}details[open]>summary::after{background-size:100% 1.5px,0 0}summary:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.in{padding:2px 0 28px}.in>p+p{margin-top:14px}.list{display:grid;gap:16px}.list p,.note,.steps p{color:var(--soft)}.note{margin-top:18px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-bottom:22px}.steps li{counter-increment:s;padding-inline-start:34px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;font-weight:500}
+pre{margin:14px 0 0;padding:20px;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 Poppins,sans-serif;background:var(--cream)}
+.more{border-top:1px solid var(--line)}.more>h2{font-size:clamp(36px,4vw,50px);text-align:center}.more .apps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:36px auto 0}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding:26px var(--edge)}
+@media(max-width:860px){.apps,.more .apps{gap:30px 22px}.card{grid-template-columns:minmax(0,1fr)}.card .icon{width:40px;grid-row:auto;margin:0 0 8px}.card .go{grid-column:1}.card .name,.pick .name,.whys h3{font-size:24px}.body{grid-template-columns:minmax(0,1fr);gap:44px}.picks{gap:14px}.pick{padding-inline:14px}.whys{gap:24px}}
+@media(max-width:640px){.pad{padding-block:60px}header{flex-direction:column;gap:0;padding-top:16px}.logo{font-size:30px}nav{gap:0 18px;justify-content:center}nav a{letter-spacing:.06em}.open{padding-top:8px}.apps,.more .apps,.picks,.whys,.tale{grid-template-columns:minmax(0,1fr)}.apps{gap:34px}.card{grid-template-columns:44px minmax(0,1fr)}.card .icon{width:auto;grid-row:2/4;margin:5px 0 0}.card .go{grid-column:2}.card .name,.pick .name,.whys h3{font-size:28px}.write{padding-block:80px}.top{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:20px 44px}.top .icon{width:84px}.acts .btn{flex:1 1 100%}.body{padding-block:36px 60px}.show{padding:16px}.tabs button{padding:0 8px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><a class="logo" href="#home">Anna Pettersson</a><a href="#about" id="nav">About me</a></header>
+<div class="night" id="sky"><header><a class="logo" href="#home">Anna Pettersson</a><nav aria-label="Main"><a href="#home" id="nav">Tools</a><a href="#about">My story</a><a href="#prompts">Prompts</a><a href="https://www.myresetjournal.app/contact.html" target="_blank" rel="noopener">Contact</a></nav></header>
+<section class="open" id="open"><p class="hand">Hi, I’m Anna</p><h1>Strategy Consultant who builds AI tools that keep your life on track</h1><div class="apps" id="apps"></div></section>
+<section class="top" id="toolhead" hidden></section></div>
 <main id="home">
-<h1>Strategy Consultant who builds AI tools that keep your life on track</h1>
-<p class="lead">I’m Anna. Pick a tool to see why I made it, try it out, or copy the prompt and build your own.</p>
-<div class="apps" id="apps"></div>
-<details><summary><b>Copy the prompts</b><span>Build your own version in Claude</span></summary><div class="in links" id="prompts"></div></details>
-<details><summary><b>How do the prompts work?</b><span>No coding needed</span></summary><div class="in"><p>Some of these tools are Claude artifacts, which are small apps you can make just by describing them. For each one, I share a full prompt based on how mine works.</p><p>Copy it, paste it into your own Claude, and you’ll have your own version to change however you like.</p></div></details>
-<details id="about"><summary><b>Who’s Anna?</b><span>How I got started</span></summary><div class="in"><p>I’m a strategy consultant by day and content creator by night. I’m also the founder of Reset Journal, which began as the journaling framework I kept coming back to when I felt lost in my 20s.</p><p>I build with AI to solve my own everyday problems first, then share what works.</p></div></details>
-<details><summary><b>Get in touch</b><span>Questions, problems or ideas</span></summary><div class="in"><p>Send me a note through the Reset Journal contact page. Leave your email and I’ll write back.</p><a class="btn" href="https://www.myresetjournal.app/contact.html" target="_blank" rel="noopener">Write to me</a></div></details>
+<div class="tick" id="tick"></div>
+<section id="about"><div class="tale"><figure><img src="img/journal-m.webp" alt="Reset Journal open on a phone"></figure><div><span class="hand">Anna Pettersson</span><h2>My story</h2><p>I’m a strategy consultant by day and content creator by night. I’m also the founder of Reset Journal, which began as the journaling framework I kept coming back to when I felt lost in my 20s.</p><p>I build with AI to solve my own everyday problems first, then share what works.</p></div></div>
+<div class="pad"><div class="whys" id="whys"></div></div></section>
+<section class="pad night prompts" id="prompts"><h2>Build your own:</h2><p>Copy a prompt, paste it into your own Claude, and you’ll have your own version to change however you like. No coding needed.</p><div class="picks" id="picks"></div></section>
+<section class="pad write" id="write"><h2>Get in touch</h2><p>Have a question, a problem or an idea? Send me a note through the Reset Journal contact page. Leave your email and I’ll write back.</p><a class="btn" href="https://www.myresetjournal.app/contact.html" target="_blank" rel="noopener">Write to me</a></section>
 </main>
 <main id="tool" hidden tabindex="-1" style="outline:0"></main>
-<footer><a class="logo" href="#home">Anna Pettersson</a><a href="https://www.myresetjournal.app/contact.html" target="_blank" rel="noopener">Contact</a></footer>
+<footer class="night"><a class="logo" href="#home">Anna Pettersson</a><nav aria-label="Footer"><a href="#home">Tools</a><a href="#about">My story</a><a href="#prompts">Prompts</a><a href="https://www.myresetjournal.app/contact.html" target="_blank" rel="noopener">Contact</a></nav></footer>
 <script src="tools.js"></script>
 <script>{
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join(''), li=a=>a.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
-const icon=t=>`<span class="icon" aria-hidden="true">${t.icon}</span>`, app=t=>`<a class="app" href="#${t.id}">${icon(t)}<h2>${esc(t.name)}</h2><p>${esc(t.ask)}</p></a>`;
+const icon=t=>`<span class="icon" aria-hidden="true">${t.icon}</span>`;
+const card=t=>`<a class="card" href="#${t.id}"><img src="${t.shots[0][0]}" alt="${esc(t.shots[0][2])}">${icon(t)}<div><h2 class="name">${esc(t.name)}</h2><p>${esc(t.ask)}</p></div><span class="go">See the tool</span></a>`;
 const row=(h,s,b,x='')=>`<details ${x}><summary><b>${h}</b><span>${s}</span></summary><div class="in">${b}</div></details>`;
-$('apps').innerHTML=TOOLS.map(t=>`<a class="card" href="#${t.id}">${icon(t)}<h2>${esc(t.name)}</h2><p>${esc(t.ask)}</p><img src="${t.shots[0][0]}" alt="${esc(t.shots[0][2])}"></a>`).join('');
-$('prompts').innerHTML=TOOLS.filter(t=>t.prompt).map(t=>`<a href="#${t.id}-prompt">${icon(t)}${esc(t.name)}</a>`).join('');
-const page=t=>`<section class="top">${icon(t)}<div><h1>${esc(t.name)}</h1><p class="sub">${esc(t.ask)}</p><p>${esc(t.line)}</p><div class="acts"><a class="btn" href="${t.link}" target="_blank" rel="noopener">${esc(t.linkText)}</a>${t.second?`<a class="btn line" href="${t.second[0]}" target="_blank" rel="noopener">${esc(t.second[1])}</a>`:''}${t.prompt?`<a class="btn line" href="#${t.id}-prompt">Get the prompt</a>`:''}</div></div></section>
-<div class="body"><figure class="show"><div class="tabs" role="group" aria-label="Screenshots">${t.shots.map((s,i)=>`<button data-s="${i}" aria-pressed="${!i}">${esc(s[1])}</button>`).join('')}</div><div class="view">${t.shots.map((s,i)=>`<img src="${s[0]}" alt="${esc(s[2])}"${i?' hidden':''}>`).join('')}</div><figcaption>${esc(t.sample)}</figcaption></figure>
+$('apps').innerHTML=TOOLS.map(card).join('');
+$('whys').innerHTML=TOOLS.map(t=>`<div><h3>${esc(t.why[0])}</h3><p>${esc(t.why[1])}</p><a class="go" href="#${t.id}" aria-label="Read the story of ${esc(t.name)}">Read the story</a></div>`).join('');
+$('picks').innerHTML=TOOLS.map(t=>t.prompt?`<a class="pick" href="#${t.id}-prompt"><span class="name">${esc(t.name)}</span><p>${esc(t.line)}</p><span class="go">Get the prompt</span></a>`:`<a class="pick" href="${t.link}" target="_blank" rel="noopener"><span class="name">${esc(t.name)}</span><p>This one is ready to use, so there’s nothing to build.</p><span class="go">${esc(t.linkText)}</span></a>`).join('');
+// the moving strip: the same words twice, so the loop has no gap
+{let w=[];while(w.length<14)w=w.concat(TOOLS.map(t=>t.name),'Built with Claude');const h=w.map(x=>`<span>${esc(x)}</span>`).join('');$('tick').innerHTML=`<div aria-hidden="true">${h}${h}</div>`}
+const head=t=>`${icon(t)}<div><p class="hand">${esc(t.ask)}</p><h1>${esc(t.name)}</h1><p>${esc(t.line)}</p><div class="acts"><a class="btn" href="${t.link}" target="_blank" rel="noopener">${esc(t.linkText)}</a>${t.second?`<a class="btn line" href="${t.second[0]}" target="_blank" rel="noopener">${esc(t.second[1])}</a>`:''}${t.prompt?`<a class="btn line" href="#${t.id}-prompt">Get the prompt</a>`:''}</div></div>`;
+const page=t=>`<div class="body"><figure class="show"><div class="tabs" role="group" aria-label="Screenshots">${t.shots.map((s,i)=>`<button data-s="${i}" aria-pressed="${!i}">${esc(s[1])}</button>`).join('')}</div><div class="view">${t.shots.map((s,i)=>`<img src="${s[0]}" alt="${esc(s[2])}"${i?' hidden':''}>`).join('')}</div><figcaption>${esc(t.sample)}</figcaption></figure>
 <div>${row('The inspiration','Why I made it',ps(t.inspiration),'open')}${row('What it’s for','The purpose',ps(t.purpose),'open')}${row('What it does','The main features',`<ul class="list">${li(t.does)}</ul>`)}${row('Where AI comes in','What Claude does for you',`<ul class="list">${li(t.ai)}</ul>${t.note?`<p class="note">${esc(t.note)}</p>`:''}`)}${t.prompt?row('Build your own','3 steps and the full prompt',`<ol class="steps">${li(t.steps)}</ol><button class="btn copy" id="copy">Copy the prompt</button><pre id="ptext" tabindex="0">${esc(t.prompt)}</pre>`,`id="${t.id}-prompt"`):''}</div></div>
-<section class="more"><h2>More tools</h2><div class="apps">${TOOLS.filter(x=>x!==t).map(app).join('')}</div></section>`;
+<section class="more pad"><h2>More tools</h2><div class="apps">${TOOLS.filter(x=>x!==t).map(card).join('')}</div></section>`;
 let shown=null;
 function route(first){
   const h=location.hash.slice(1), t=TOOLS.find(t=>h===t.id||h===t.id+'-prompt')||null, moved=shown!==t;
-  $('home').hidden=!!t;$('tool').hidden=!t;$('nav').textContent=t?'All tools':'About me';$('nav').href=t?'#home':'#about';
-  if(t&&moved){$('tool').innerHTML=page(t);if(!first)$('tool').focus({preventScroll:true})}
+  $('home').hidden=$('open').hidden=!!t;$('tool').hidden=$('toolhead').hidden=!t;t?$('nav').removeAttribute('aria-current'):$('nav').setAttribute('aria-current','page');
+  if(t&&moved){$('toolhead').innerHTML=head(t);$('tool').innerHTML=page(t);if(!first)$('tool').focus({preventScroll:true})}
   shown=t;document.title=t?`${t.name}, by Anna Pettersson`:'Anna Pettersson';
   const el=h&&h!=='home'&&h!==t?.id&&$(h), behavior=moved?'instant':'smooth';
   if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior})}else if(!first)scrollTo({top:0,behavior});
