@@ -30,12 +30,13 @@ nav{display:flex;flex-wrap:wrap;gap:0 30px}nav a{min-height:44px;display:flex;al
 .go{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}.go::after{content:"";width:7px;height:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s,color .2s}.btn:hover,.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--cream)}
 .night .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}.night .btn:hover,.night .btn.line{background:none;color:var(--cream)}.night .btn.line:hover{background:var(--cream);color:var(--ink)}
-/* opening: words low on the left and the tools in a slim column on the right, so the mountains stay in view */
-.home #sky{--at:38% 50%;background:linear-gradient(90deg,#1d151000 38%,#1d1510b8 66%),linear-gradient(#1d151059,#1d15100d 22% 48%,#1d1510a6),var(--pic) var(--at)/cover #1d1510;min-height:100vh;min-height:100svh}
-.open{display:grid;grid-template-columns:minmax(0,1fr) 450px;gap:0 clamp(40px,7vw,120px);padding:12px var(--edge) 44px}.hello{align-self:start;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 124px);min-height:calc(100svh - 124px)}.open .hand{font-size:52px;max-width:none}.open h1{font-size:clamp(32px,3.5vw,52px);max-width:13em;margin-top:6px}
-.apps{display:grid;gap:24px;align-content:center}.card+.card{border-top:1px solid #f0eadc59;padding-top:22px}
-.card h2{font-size:23px}.card h2 a{display:flex;align-items:center;gap:12px;text-decoration:none}.card h2 a:hover{text-decoration:underline}.card .icon{width:32px;flex:none}.card p{font-size:15px;line-height:1.5;margin:8px 0 14px}
-.low{display:flex;align-items:center;gap:20px}.low img{width:176px;aspect-ratio:16/9.4;object-fit:cover;object-position:top;outline:1px solid #f0eadc66}.links{display:grid;gap:8px;flex:1}
+/* opening: the headline side to side, then the tools in the center */
+.home #sky{--at:50% 40%;background:linear-gradient(#1d151073,#1d151059 45%,#1d151099),var(--pic) var(--at)/cover #1d1510}
+.open{text-align:center;padding:8px var(--edge) 48px}.open .hand{font-size:52px;max-width:none}.open h1{font-size:min(3.55vw,66px);white-space:nowrap;margin-top:8px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;max-width:888px;margin:32px auto 0;text-align:start}
+.card{display:flex;flex-direction:column;background:#1d1510b3;border:1px solid #f0eadc66;padding:14px 14px 18px;backdrop-filter:blur(3px)}
+.card>a img{aspect-ratio:16/9;object-fit:cover;object-position:top}.card h2{font-size:23px;margin-top:16px}.card h2 a{display:flex;align-items:center;gap:12px;text-decoration:none}.card h2 a:hover{text-decoration:underline}.card .icon{width:34px;flex:none}.card p{font-size:15px;line-height:1.55;margin:10px 0 18px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .icon{display:block;border-radius:22.5%;overflow:hidden;aspect-ratio:1}.btn.small{min-height:44px;padding:0 14px;font-size:12px}
 /* story */
 .pad{padding:84px var(--g)}
@@ -61,14 +62,13 @@ summary::after{content:"";grid-area:1/2/3/3;width:18px;height:18px;background:li
 pre{margin:14px 0 0;padding:20px;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 Poppins,sans-serif;background:var(--cream)}
 .more{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 36px;padding:26px var(--g)}.more h2{margin-inline-end:auto}.more a{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}.more .icon{width:36px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding:26px var(--edge)}
-/* narrower screens: words first, a clear stretch of mountains, then the tools. The photo holds still while the page scrolls */
-@media(max-width:960px){.home #sky{background:#1d1510}.home #sky::before{content:"";position:sticky;top:0;flex:none;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;background:linear-gradient(#1d151073,#1d15100d 45% 60%,#1d151080),var(--pic) 42% 50%/cover}.home #sky>*{position:relative}.open{grid-template-columns:minmax(0,1fr);padding:4px 0 0}.hello{text-align:center;min-height:0;padding-inline:20px}.open h1{margin-inline:auto}.apps{margin-top:34svh;padding:32px max(20px,calc(50vw - 260px)) 44px;background:#1d1510b3;align-self:end}}
+@media(max-width:900px){.open h1{font-size:clamp(31px,5.4vw,44px);white-space:normal}.apps{gap:18px}.links .btn{padding:0 6px;letter-spacing:.06em}}
 @media(max-width:860px){.pick .name{font-size:19px}.body{grid-template-columns:minmax(0,1fr);gap:44px}.picks{gap:14px}.pick{padding-inline:14px}}
 @media(max-width:640px){.pad{padding-block:60px}header{flex-direction:column;gap:0;padding-top:16px}.logo{font-size:26px}nav{gap:0 18px;justify-content:center}nav a{letter-spacing:.06em}.picks,.tale{grid-template-columns:minmax(0,1fr)}.write{padding-block:80px}.tale figure{min-height:0;aspect-ratio:4/5}.pick .name{font-size:23px}.write{padding-block:80px}.top{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:20px 44px}.top .icon{width:84px}.acts .btn{flex:1 1 100%}.body{padding-block:36px 60px}.show{padding:16px}.tabs button{padding:0 8px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body class="home">
 <div class="night" id="sky"><header><a class="logo" href="#home">Anna Pettersson</a><nav aria-label="Main"><a href="#home">Tools</a><a href="#prompts">Prompts</a><a href="#about">My story</a><a href="#contact">Contact</a></nav></header>
-<section class="open" id="open" tabindex="-1"><div class="hello"><p class="hand">Hi, I’m Anna</p><h1>Strategy consultant building AI tools to keep your life on track</h1></div><div class="apps" id="apps"></div></section>
+<section class="open" id="open" tabindex="-1"><p class="hand">Hi, I’m Anna</p><h1>Strategy consultant building AI tools to keep your life on track</h1><div class="apps" id="apps"></div></section>
 <section class="top" id="toolhead" tabindex="-1" hidden></section></div>
 <main id="page">
 <section id="about" data-page tabindex="-1" hidden><div class="tale"><figure><img src="img/anna.webp" alt="Anna smiling in a field of grass and thistles, with the Teton mountains behind"></figure><div><span class="hand">Anna Pettersson</span><h1>My story</h1><p>I’m a strategy consultant by day and content creator by night. I’m also the founder of Reset Journal, which began as the journaling framework I kept coming back to when I felt lost in my 20s.</p><p>I build with AI to solve my own everyday problems first, then share what works.</p></div></div></section>
@@ -82,7 +82,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join(''), li=a=>a.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 const icon=t=>`<span class="icon" aria-hidden="true">${t.icon}</span>`;
-const card=t=>`<article class="card"><h2><a href="#${t.id}">${icon(t)}${esc(t.name)}</a></h2><p>${esc(t.gain)}</p><div class="low"><a href="#${t.id}" tabindex="-1" aria-hidden="true"><img src="${t.shots[0][0]}" alt=""></a><div class="links"><a class="btn small" href="#${t.id}" aria-label="See the tool: ${esc(t.name)}">See the tool</a>${t.prompt?`<a class="btn line small" href="#prompts" aria-label="Get the prompt for ${esc(t.name)}">Get the prompt</a>`:`<a class="btn line small" href="${t.link}" target="_blank" rel="noopener" aria-label="Open ${esc(t.name)}">Open the app</a>`}</div></div></article>`;
+const card=t=>`<article class="card"><a href="#${t.id}" tabindex="-1" aria-hidden="true"><img src="${t.shots[0][0]}" alt=""></a><h2><a href="#${t.id}">${icon(t)}${esc(t.name)}</a></h2><p>${esc(t.gain)}</p><div class="links"><a class="btn small" href="#${t.id}" aria-label="See the tool: ${esc(t.name)}">See the tool</a>${t.prompt?`<a class="btn line small" href="#prompts" aria-label="Get the prompt for ${esc(t.name)}">Get the prompt</a>`:`<a class="btn line small" href="${t.link}" target="_blank" rel="noopener" aria-label="Open ${esc(t.name)}">Open the app</a>`}</div></article>`;
 const row=(h,s,b,x='')=>`<details ${x}><summary><b>${h}</b><span>${s}</span></summary><div class="in">${b}</div></details>`;
 $('apps').innerHTML=TOOLS.map(card).join('');
 $('picks').innerHTML=TOOLS.map(t=>`<a class="pick" ${t.prompt?`href="#${t.id}-prompt"`:`href="${t.link}" target="_blank" rel="noopener"`}><h2 class="name">${esc(t.name)}</h2><p>${esc(t.value)}</p><ul>${t.helps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="go">${t.prompt?'Get the prompt':esc(t.linkText)}</span></a>`).join('');
